@@ -1,0 +1,54 @@
+name: CI and Deploy
+on:
+push:
+branches: [main]
+pull
+_
+request:
+branches: [main]
+workflow
+_
+dispatch:
+permissions:
+contents: read
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: '24'
+- name: Test
+run: npm test
+- name: Build
+run: npm run build
+- name: Upload Pages artifact
+if: github.event
+_
+name != 'pull
+_
+request'
+uses: actions/upload-pages-artifact@v4
+with:
+path: dist
+deploy:
+if: github.event
+_
+name != 'pull
+_
+request'
+needs: build
+runs-on: ubuntu-latest
+permissions:
+pages: write
+id-token: write
+environment:
+name: github-pages
+url: ${{ steps.deployment.outputs.page
+_
+steps:
+- name: Deploy to GitHub Pages
+id: deployment
+uses: actions/deploy-pages@v4
+url }}

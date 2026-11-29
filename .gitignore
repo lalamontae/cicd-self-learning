@@ -1,0 +1,7 @@
+dist/
+node
+.DS
+_
+modules/
+Store
+_
